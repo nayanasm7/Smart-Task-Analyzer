@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Smart Task Analyzer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+  <h1>Smart Task Analyzer</h1>
+
+  <div class="col">
+    <h3>Input tasks (JSON array)</h3>
+    <textarea id="bulk" placeholder='[{"title":"Fix login","due_date":"2025-11-30","estimated_hours":3,"importance":8}]'></textarea>
+    <label>Strategy
+      <select id="strategy">
+        <option value="smart_balance">Smart Balance</option>
+        <option value="fastest_wins">Fastest Wins</option>
+        <option value="high_impact">High Impact</option>
+        <option value="deadline_driven">Deadline Driven</option>
+      </select>
+    </label>
+    <div class="buttons">
+      <button id="analyze">Analyze Tasks</button>
+      <button id="suggest">Suggest Top 3</button>
+    </div>
+    <p class="muted">API base: <span id="api">http://127.0.0.1:8000/api/tasks</span></p>
+  </div>
+
+  <div class="col" id="results">
+    <h3>Results</h3>
+    <div id="out">No results yet</div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
